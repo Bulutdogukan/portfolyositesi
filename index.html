@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğukan Bağış | Portfolio</title>
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <style>
+        /* --- TÜM CSS KODLARI BURADA BİRLEŞTİRİLDİ --- */
+
+        /* GENEL RESET VE AYARLAR */
+        :root {
+            --primary-color: #00ff7f; /* Yeşil tonu */
+            --dark-bg: #1f242f;
+            --card-bg: #2d3444;
+            --text-color: #ededed;
+            --nav-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            scroll-behavior: smooth;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden; /* Sağa kaymayı engelleyen kural */
+        }
+
+        html {
+            scroll-padding-top: var(--nav-height); /* Sabit menü için boşluk */
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden; 
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVİGASYON MENÜSÜ TASARIMI */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 9%;
+            z-index: 1000;
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+            visibility: hidden;
+            opacity: 0;
+            animation: show-content 1.5s linear forwards;
+            animation-delay: 1.2s;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(31, 36, 47, 0.85); /* Kaydırınca arkaplan */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .navbar .logo {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar ul li {
+            margin-left: 35px;
+        }
+
+        .navbar ul li a {
+            font-size: 20px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar ul li a.active-nav,
+        .navbar ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* GENEL BÖLÜM YAPISI */
+        .page-section {
+            padding: 100px 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .section-title {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+            text-align: center;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* ANASAYFA BÖLÜMÜ */
+        .home {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            min-height: 100vh;
+            padding: var(--nav-height) 9% 0;
+            visibility: hidden;
+            opacity: 0;
+            animation: show-content 1.5s linear forwards;
+            animation-delay: 1.6s;
+        }
+
+        .home-info h1 {
+            font-size: 55px;
+        }
+
+        .home-info h2 {
+            display: inline-block;
+            font-size: 32px;
+            margin-top: -10px;
+        }
+
+        .home-info p {
+            font-size: 16px;
+            margin: 10px 0 20px;
+            max-width: 600px;
+        }
+
+        .home-info h2 span {
+            position: relative;
+            display: inline-block;
+            color: transparent;
+            -webkit-text-stroke: .7px var(--primary-color);
+            animation: display-text 16s linear infinite;
+            animation-delay: calc(-4s * var(--i));
+        }
+
+        @keyframes display-text {
+            25%, 100% {
+                display: none;
+            }
+        }
+
+        .home-info h2 span::before {
+            content: attr(data-text);
+            position: absolute;
+            width: 0;
+            border-right: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: fill-text 4s linear infinite;
+        }
+
+        @keyframes fill-text {
+            10%, 100% {
+                width: 0;
+            }
+            70%, 90% {
+                width: 100%;
+            }
+        }
+
+        .home-info .btnsci {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 30px;
+            background: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 40px;
+            box-shadow: 0 0 10px var(--primary-color);
+            font-size: 16px;
+            color: #1f242f;
+            font-weight: 600;
+            transition: .5s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .home-info .btnsci .sci {
+            margin-left: 20px;
+        }
+
+        .home-info .btnsci .sci a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            font-size: 20px;
+            color: var(--primary-color);
+            margin: 0 8px;
+            transition: .5s;
+        }
+
+        .home-info .btnsci .sci a:hover {
+            background: var(--primary-color);
+            color: #1f242f;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .home-img .img-box {
+            position: relative;
+            width: 32vw;
+            height: 32vw;
+            border-radius: 50%;
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .home-img .img-box::before,
+        .home-img .img-box::after {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            background: conic-gradient(transparent, transparent, transparent, var(--primary-color));
+            animation: rotate-border 10s linear infinite;
+        }
+
+        .home-img .img-box::after {
+            animation-delay: -5s;
+        }
+
+        @keyframes rotate-border {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .home-img .img-box .img-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #1f242f;
+            border-radius: 50%;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .home-img .img-box .img-item img {
+            max-width: 85%;
+            object-fit: cover;
+            mix-blend-mode: lighten;
+        }
+
+        /* GİRİŞ ANİMASYONU */
+        @keyframes show-content {
+            100% {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+        .bars-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            z-index: -1;
+        }
+
+        .bars-animation .bars {
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            transform: translateY(-100%);
+            animation: show-bars .5s ease-in-out forwards;
+            animation-delay: calc(.1s * var(--i));
+        }
+
+        @keyframes show-bars {
+            100% {
+                transform: translateY(0%);
+            }
+        }
+        
+        /* HAKKIMDA BÖLÜMÜ */
+        .about-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 900px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+        }
+        .about-card p {
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        /* PROJELERİM BÖLÜMÜ */
+        #projelerim {
+            background-color: #1a1f2a;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* <--- 320px'i 300px'e düşürdük */
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 255, 127, 0.1);
+        }
+        .project-card .card-image {
+            height: 200px;
+            background-color: #3d4454;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            color: var(--primary-color);
+        }
+        /* Eğer resim kullanmak istersen bu kısmı kullanabilirsin */
+        .project-card .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .project-card .card-content {
+            padding: 25px;
+            flex-grow: 1; /* içeriğin kartı doldurmasını sağlar */
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        .project-card p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            flex-grow: 1; /* paragrafın kalan boşluğu doldurmasını sağlar */
+            margin-bottom: 20px;
+        }
+        .project-footer {
+            margin-top: auto; /* Footer'ı kartın altına iter */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .project-tags span {
+            background-color: rgba(0, 255, 127, 0.1);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-right: 5px;
+            font-weight: 500;
+        }
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .project-link:hover {
+            color: var(--primary-color);
+        }
+        .project-link i {
+            font-size: 1.5em;
+        }
+        
+        /* KAYDIRMA ANİMASYONLARI */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE TASARIM */
+        @media (max-width: 992px) {
+            .home {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                padding: 140px 5% 40px;
+                height: auto;
+            }
+            .home-img {
+                order: -1;
+            }
+            .home-info .btnsci {
+                justify-content: center;
+            }
+            .home-img .img-box {
+                width: 45vw;
+                height: 45vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 5%;
+                height: auto;
+                background: rgba(31, 36, 47, 0.95);
+            }
+            .navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .navbar ul li {
+                margin: 0 10px;
+            }
+            .navbar ul li a {
+                font-size: 16px;
+            }
+            
+            .home-info h1 { font-size: 45px; }
+            .home-info h2 { font-size: 28px; }
+            .home-info p { font-size: 14px; }
+
+            .home-img .img-box {
+                width: 50vw;
+                height: 50vw;
+                max-width: 300px;
+                max-height: 300px;
+            }
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                min-height: auto;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .home-info h1 { font-size: 35px; }
+            .home-info h2 { font-size: 22px; }
+            .home-info p { font-size: 13px; }
+            .btn { padding: 10px 20px; font-size: 13px; }
+            .home-info .btnsci .sci a { width: 35px; height: 35px; font-size: 18px; }
+            .project-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#anasayfa" class="logo">Portfolio</a>
+        <ul>
+            <li><a href="#anasayfa" class="nav-link">Anasayfa</a></li>
+            <li><a href="#hakkimda" class="nav-link">Hakkımda</a></li>
+            <li><a href="#projelerim" class="nav-link">Projelerim</a></li>
+        </ul>
+    </nav>
+
+    <section id="anasayfa" class="home">
+        <div class="bars-animation">
+            <div class="bars" style="--i:6;"></div> <div class="bars" style="--i:5;"></div> <div class="bars" style="--i:4;"></div> <div class="bars" style="--i:3;"></div> <div class="bars" style="--i:2;"></div> <div class="bars" style="--i:1;"></div>
+        </div>
+        <div class="home-info">
+            <h1>Doğukan BAĞIŞ</h1>
+            <h2>Ben 
+                <span style="--i:4" data-text="Bilgisayar mühendisiyim">Bilgisayar mühendisiyim</span>
+                <span style="--i:3" data-text="Geleceği kodluyorum">Geleceği kodluyorum</span>
+                <span style="--i:2" data-text="Bilgisayar mühendisiyim">Bilgisayar mühendisiyim</span>
+                <span style="--i:1" data-text="Geleceği kodluyorum">Geleceği kodluyorum</span>
+            </h2>
+            <p>Merhaba! bu gördüğünüz alan kendimi tanıtmak için geliştirdiğim web sayfasıdır. Bu sayfada kendimle ilgili bilgiler, projelerim ve iletişim bilgilerim yer almaktadır. Amacım, web tasarım ve geliştirme becerilerimi sergilemek ve potansiyel işverenlere veya işbirlikçilere kendimi tanıtmaktır.</p>
+            <div class="btnsci">
+                <a href="dogukanbagiscv2 .pdf" class="btn" download="dogukanbagiscv.pdf">CV İndir</a>
+                <div class="sci">
+                    <a href="https://www.instagram.com/https.dogu/" target="_blank"><i class='bx bxl-instagram'></i></a>
+                    <a href="https://www.linkedin.com/in/doğukan-bağış/" target="_blank"><i class='bx bxl-linkedin'></i></a>
+                    <a href="https://github.com/Bulutdogukan" target="_blank"><i class='bx bxl-github'></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="home-img">
+            <div class="img-box">
+                <div class="img-item">
+                    <img src="imghome.png" alt="Doğukan Bağış Profil Fotoğrafı">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkimda" class="page-section fade-in-section">
+        <h1 class="section-title">Hakkımda</h1>
+        <div class="about-card">
+            <p>Küçüklüğümden beri makinelere olan merakım bugün bu yazıyı yazmama vesile oldu. Lisedeki robotik kodlama sınıfına girmemle beraber bu iş resmî olarak başladı. TÜBİTAK’ta satranç ve kriptoloji projemin finallere kalmasıyla şifreleme yöntemlerine merakım daha da arttı ve bu alana olan ilgime daha fazla ağırlık verdim. Okulda gördüğüm algoritma dersleri ve veritabanı dersleri sayesinde yazılımın detayını ve içeriğini öğrenme şansı edindim. 42 okullarında ise bir yazılım dilini nasıl öğrenmem gerektiğini öğrendim ve şimdi buradayım. Gelecekte çok daha iyisi olmak için.</p>
+        </div>
+    </section>
+
+    <section id="projelerim" class="page-section fade-in-section">
+        <h1 class="section-title">Projelerim</h1>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="card-image">
+                    <i class="devicon-python-plain"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Berber Randevu Sistemi</h3>
+                    <p>Kuaförlerin rahatlıkla kullanabileceği bir randevu sistemi</p>
+                    <div class="project-footer">
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Pyside6</span>
+                        </div>
+                        <a href="https://github.com/Bulutdogukan/BerberRandevuSistemi-PySide6" target="_blank" class="project-link">
+                            GitHub <i class='bx bxl-github'></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-image">
+                    <i class="devicon-csharp-plain"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Blackjack-algorithm</h3>
+                    <p></p>
+                    <div class="project-footer">
+                        <div class="project-tags">
+                            <span>C#</span>
+                            <span>OOP</span>
+                        </div>
+                        <a href="https://github.com/Bulutdogukan/Blackjack-algorithm" target="_blank" class="project-link">
+                            GitHub <i class='bx bxl-github'></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="card-image">
+                    <i class="devicon-c-plain"></i>
+                </div>
+                <div class="card-content">
+                    <h3>42 Piscine</h3>
+                    <p>42 Türkiye'de yaptığım projeler</p>
+                    <div class="project-footer">
+                        <div class="project-tags">
+                            <span>C</span>
+                        </div>
+                        <a href="https://github.com/Bulutdogukan/42-PISCINE" target="_blank" class="project-link">
+                            GitHub <i class='bx bxl-github'></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('.navbar');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            
+            // 1. Menünün kaydırınca arkaplan değiştirmesi
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Bölümlerin ekrana gelince animasyonla belirmesi
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            // 3. Kaydırma sırasında aktif menü linkini vurgulama
+            const activateNav = (sectionId) => {
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active-nav');
+                    }I
+                });
+            };
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting){
+                        activateNav(entry.target.getAttribute('id'));
+                    }
+                });
+            }, { rootMargin: '-40% 0px -60% 0px' });
+
+            sections.forEach(section => {
+                navObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
